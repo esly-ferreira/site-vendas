@@ -1,0 +1,22 @@
+:root {
+  --font: 'Sora', system-ui, sans-serif;
+  --bg: #0a0a0b;
+  --bg-elevated: #121214;
+  --bg-card: #18181b;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-glow: rgba(99, 102, 241, 0.25);
+  --selection-bg: rgba(255, 0, 0, 0.45);
+  --selection-color: #fff;
+  --basic: #22c55e;
+  --pro: #3b82f6;
+  --premium: #f59e0b;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --container: min(1120px, 100% - 2rem);
+  --header-h: 72px;
+  --transition: 0.25s ease;
+}

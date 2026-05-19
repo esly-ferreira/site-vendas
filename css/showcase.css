@@ -1,0 +1,237 @@
+.showcase {
+  --showcase-accent: #ef4444;
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.showcase__stage {
+  position: relative;
+}
+
+.showcase__top {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) 1fr minmax(0, 13rem);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  position: relative;
+}
+
+.showcase__lead {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: end;
+  padding-bottom: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 11rem;
+}
+
+.showcase__headline-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.showcase__title {
+  font-size: clamp(2.25rem, 5.8vw, 5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.showcase__title-line {
+  display: block;
+  margin-top: 0.08em;
+}
+
+.showcase__pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.2em;
+  padding: 0.28em 0.75em;
+  font-size: clamp(0.65rem, 1.35vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--showcase-accent);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.showcase__pill:hover {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.showcase__aside {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  width: clamp(110px, 14vw, 180px);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.showcase__deco {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
+  animation: showcase-deco-float 8s ease-in-out infinite;
+}
+
+@keyframes showcase-deco-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.showcase__spark {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  z-index: 1;
+}
+
+.showcase__col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(280px, 32vw, 380px);
+  padding: 1.5rem 1.25rem 2rem;
+  border-left: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.showcase__col:first-child {
+  border-left: none;
+}
+
+.showcase__num {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(7rem, 16vw, 13rem);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.07);
+  filter: blur(1.5px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.showcase__col:nth-child(1) .showcase__num {
+  top: 15%;
+}
+
+.showcase__col:nth-child(2) .showcase__num {
+  top: 2%;
+}
+
+.showcase__col:nth-child(3) .showcase__num {
+  top: 15%;
+}
+
+.showcase__col:nth-child(4) .showcase__num {
+  top: 2%;
+}
+
+.showcase__col-body {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.showcase__col-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.5rem;
+}
+
+.showcase__col-text {
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 14rem;
+}
+
+.showcase__col--featured {
+  justify-content: flex-start;
+  padding-top: 2.5rem;
+}
+
+.showcase__card {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding: 1.35rem 1.25rem 1.5rem;
+  background: #e4e4e7;
+  color: #0a0a0b;
+  overflow: hidden;
+}
+
+.showcase__card::after {
+  content: "";
+  position: absolute;
+  bottom: -10%;
+  left: -15%;
+  width: 70%;
+  height: 55%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.85) 0%,
+    transparent 68%
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.showcase__card-tag {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+}
+
+.showcase__card-text {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: rgba(10, 10, 11, 0.75);
+}
